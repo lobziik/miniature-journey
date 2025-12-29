@@ -1,0 +1,33 @@
+{
+  "name": "pwa-template",
+  "version": "0.0.0",
+  "description": "Minimal PWA template with Service Worker, caching, and UX improvements for small kids.",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run build && bun run serve",
+    "build": "bun run scripts/build.ts",
+    "serve": "bun run scripts/serve.ts",
+    "clean": "rm -rf dist",
+    "test": "bun test",
+    "test:e2e": "bunx playwright test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "bun run typecheck && biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.10",
+    "@playwright/test": "1.57.0",
+    "@types/bun": "latest",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "workbox-precaching": "^7.4.0",
+    "workbox-routing": "^7.4.0",
+    "workbox-strategies": "^7.4.0",
+    "workbox-expiration": "^7.4.0",
+    "workbox-window": "^7.4.0"
+  }
+}

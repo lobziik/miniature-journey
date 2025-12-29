@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- PWA viewport: no zoom, no scale, cover notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+  <!-- PWA meta -->
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PWATemplate">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Prevent phone number detection -->
+  <meta name="format-detection" content="telephone=no">
+
+  <title>PWA Template</title>
+
+  <!-- Manifest -->
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/precache/icons/icon-32.png">
+  <link rel="apple-touch-icon" href="/precache/icons/icon-192.png">
+
+  <!-- Styles (hashed) -->
+  <link rel="stylesheet" href="/{{styles.css}}">
+</head>
+<body>
+  <!-- App container -->
+  <div id="app">
+    <!-- Splash screen -->
+    <div id="splash" class="splash">
+      <div class="splash-content">
+        <div class="splash-icon">PWA</div>
+        <div class="splash-text">Tap to Start</div>
+      </div>
+    </div>
+
+    <!-- Main content (hidden until splash dismissed) -->
+    <main id="main-content" class="main-content hidden">
+      <h1>Hello World</h1>
+      <p>This image is loaded from the cache:</p>
+      <img id="cached-image" src="/precache/images/hello.png" alt="Cached demo image" width="200" height="200">
+      <p class="status" id="status">Checking cache status...</p>
+    </main>
+  </div>
+
+  <!-- Edge blockers for back gesture prevention -->
+  <div class="edge-blocker edge-blocker-left" aria-hidden="true"></div>
+  <div class="edge-blocker edge-blocker-right" aria-hidden="true"></div>
+
+  <!-- Main app (hashed) - includes workbox-window for SW registration -->
+  <script type="module" src="/{{main.js}}"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+/**
+ * PWA Template - Mobile-First PWA Styles
+ *
+ * Restrictions applied:
+ * - No text selection
+ * - No touch callout (long press menu)
+ * - No zoom (double-tap)
+ * - No scroll/overscroll
+ * - No image drag
+ * - Safe areas for notch/home indicator
+ */
+
+/* ==================== RESET & RESTRICTIONS ==================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  /* Disable text selection */
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  /* Disable iOS callout menu */
+  -webkit-touch-callout: none;
+}
+
+html {
+  /* Disable double-tap zoom */
+  touch-action: manipulation;
+}
+
+/* Only for touch devices */
+@media (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    /* No scrolling */
+    overflow: hidden;
+
+    /* Dynamic viewport height (fixes iOS 100vh bug) */
+    height: 100dvh;
+    width: 100dvw;
+
+    /* Disable pull-to-refresh & bounce */
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: auto;
+  }
+}
+
+/* For installed PWA */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html,
+  body {
+    overflow: hidden;
+    height: 100dvh;
+    width: 100dvw;
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+
+  /* Safe areas for notch & home indicator */
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+
+  /* Legacy iOS 11 syntax */
+  padding-top: constant(safe-area-inset-top);
+  padding-right: constant(safe-area-inset-right);
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-left: constant(safe-area-inset-left);
+}
+
+/* Image protection */
+img,
+picture,
+figure {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ==================== LAYOUT ==================== */
+
+#app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* Account for safe areas */
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* ==================== SPLASH SCREEN ==================== */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  cursor: pointer;
+
+  /* Smooth fade out */
+  transition:
+    opacity 0.3s ease-out,
+    visibility 0.3s ease-out;
+}
+
+.splash.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-content {
+  text-align: center;
+}
+
+.splash-icon {
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #4a9eff;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.splash-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ==================== MAIN CONTENT ==================== */
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+
+  /* Smooth fade in */
+  transition:
+    opacity 0.3s ease-out,
+    visibility 0.3s ease-out;
+}
+
+.main-content.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.main-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #4a9eff;
+}
+
+.main-content p {
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.main-content img {
+  border-radius: 12px;
+  margin: 1rem 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.main-content .status {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+/* ==================== EDGE BLOCKERS (back gesture prevention) ==================== */
+
+.edge-blocker {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  z-index: 9998;
+  touch-action: none;
+}
+
+.edge-blocker-left {
+  left: 0;
+}
+
+.edge-blocker-right {
+  right: 0;
+}
+
+/* ==================== UTILITY ==================== */
+
+.hidden {
+  /* biome-ignore lint/complexity/noImportantStyles: utility class must override any specificity */
+  display: none !important;
+}
+
+/* Focus visible only for keyboard navigation */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid #4a9eff;
+  outline-offset: 2px;
+}
